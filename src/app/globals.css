@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@theme inline {
+  --font-headline: var(--font-cormorant), serif;
+  --font-body: var(--font-jakarta), sans-serif;
+  --font-mono: var(--font-spline), monospace;
+}
+
+@theme {
+  --color-charcoal: #141210;
+  --color-charcoal-soft: #211d19;
+  --color-cream: #f7f3ec;
+  --color-offwhite: #faf8f5;
+  --color-gold: #c69c5d;
+  --color-gold-dark: #7a561e;
+  --color-amber-brown: #5c3d28;
+  --color-forest: #1c3a2e;
+  --color-ink: #141210;
+  --color-ink-muted: #595148;
+  --color-hairline: #e5ddd1;
+  --color-surface: #ffffff;
+
+  --text-hero-xl: clamp(44px, 6.4vw, 96px);
+  --text-hero-xl--line-height: 0.98;
+  --text-hero-xl--letter-spacing: -1px;
+  --text-hero-xl--font-weight: 500;
+  --text-hero-lg: 56px;
+  --text-hero-lg--line-height: 60px;
+  --text-hero-lg--letter-spacing: -0.5px;
+  --text-hero-lg--font-weight: 500;
+  --text-hero-sm: 38px;
+  --text-hero-sm--line-height: 42px;
+  --text-hero-sm--font-weight: 500;
+  --text-section: 34px;
+  --text-section--line-height: 40px;
+  --text-section--font-weight: 500;
+  --text-section-lg: 46px;
+  --text-section-lg--line-height: 50px;
+  --text-section-lg--font-weight: 500;
+  --text-card-title: 18px;
+  --text-card-title--line-height: 24px;
+  --text-card-title--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 25px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-label--letter-spacing: 0.08em;
+  --text-label--font-weight: 600;
+  --text-micro: 11px;
+  --text-micro--line-height: 15px;
+  --text-micro--letter-spacing: 0.1em;
+  --text-micro--font-weight: 500;
+}
+
+@layer base {
+  html { background: var(--color-offwhite); }
+  body { @apply bg-offwhite text-ink font-body antialiased; }
+  ::selection { background: var(--color-gold); color: var(--color-charcoal); }
+  button { cursor: pointer; }
+  img { user-select: none; }
+}
+
+/* ---------- Rideau (transitions de page) ---------- */
+#curtain {
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--color-charcoal); color: var(--color-gold);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  transform: scaleY(1); transform-origin: top; pointer-events: none;
+  /* filet de sécurité si le JS ne démarre pas */
+  animation: curtain-failsafe 0.6s 4s forwards;
+}
+#curtain.is-driven { animation: none; }
+@keyframes curtain-failsafe { to { transform: scaleY(0); } }
+.curtain-brand {
+  font-family: var(--font-headline); font-style: italic; font-weight: 500;
+  font-size: clamp(42px, 7vw, 104px); line-height: 1; letter-spacing: -1px; overflow: hidden;
+}
+.curtain-line { width: 160px; height: 1px; background: var(--color-gold); transform: scaleX(0); }
+.curtain-sub {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .3em; text-transform: uppercase;
+  color: rgb(250 248 245 / .6); opacity: 0;
+}
+
+/* ---------- Curseur personnalisé ---------- */
+.cursor-dot, .cursor-ring { display: none; }
+@media (pointer: fine) {
+  .cursor-dot, .cursor-ring { display: flex; position: fixed; top: 0; left: 0; z-index: 90; pointer-events: none; border-radius: 999px; opacity: 0; }
+  .cursor-dot { width: 6px; height: 6px; background: var(--color-gold); }
+  .cursor-ring {
+    width: 38px; height: 38px; border: 1px solid rgb(198 156 93 / .7);
+    align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; color: var(--color-charcoal);
+  }
+  .cursor-ring span { opacity: 0; }
+  .cursor-ring.is-label { background: var(--color-gold); border-color: var(--color-gold); }
+  .cursor-ring.is-label span { opacity: 1; }
+}
+
+/* ---------- Divers ---------- */
+.marquee { overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; will-change: transform; }
+.marquee-track > span { display: inline-flex; align-items: center; gap: 2.5rem; padding-right: 2.5rem; }
+
+.smoke { position: absolute; inset: 0; pointer-events: none; overflow: hidden; mix-blend-mode: screen; }
+.smoke i {
+  position: absolute; bottom: -10%; width: 46%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgb(247 243 236 / .28) 0%, rgb(247 243 236 / 0) 65%);
+  filter: blur(18px); opacity: 0;
+}
+
+.line-mask { overflow: hidden; }
+.fly-img { position: fixed; z-index: 95; pointer-events: none; border-radius: 4px; object-fit: cover; }
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+
+@media (prefers-reduced-motion: reduce) {
+  #curtain { display: none; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
